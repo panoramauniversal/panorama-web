@@ -31,15 +31,21 @@ Sitio en español rioplatense (voseo) de Panorama Universal. Producción: https:
 - Bios de equipo y voluntarios: no repetir el cargo ni el área de Panorama (ya figuran en la tarjeta). Largo parecido entre todas.
 - El autor de cada nota sale del cronograma. Si no figura, preguntar en vez de firmar como "Equipo Panorama Universal".
 
-## Pendientes
+## Pendientes (actualizado 29/11/2026)
 
-- Imágenes de notas: todas las notas tienen portada (2024 completado en octubre 2026). Falta la revisión general con el equipo; el usuario pide cambios puntuales. Método para notas nuevas: buscar candidatas en Wikimedia Commons (el usuario prefiere Commons, no Openverse), armar hoja de contactos, elegir una, publicar. Scripts en `scripts/imagenes/` (copiarlos al scratchpad y correrlos con `python3 -I` desde ahí): `candidatas.py` (Wikimedia; limita mucho, 429, tarda), `ov_candidatas.py` (Openverse/Flickr, solo si se pide), `agregar.py` (archivo puntual de Commons), `aplicar.py carpeta repo slug=índice[:altura 0-1][:autor]`. Dominios habilitados: commons/upload/thumb.wikimedia.org, api.openverse.org, live.staticflickr.com. Si el título nombra a dos personas sin foto juntas, se puede componer mitad y mitad (ej. vicepresidentes Vance/Walz).
-- Falta LinkedIn (solo pasaron el nombre, pedir link): Lourdes Torres, Cecile Fabian-Fränkel (voluntarias), Ivo Trošelj, Elvira Zavalía, Máximo Galliani (autores).
+- **Mapas mensuales**: próximo trabajo. En el cronograma figuran como "Mapa de Enero…" (sin documento); todavía no hay sección para ellos en el sitio. Del resto de lo marcado "Publicado" y no subido (Substack/Politicly, Argentina vs Suiza) no interesa nada.
+- **Notas que vienen** (cronograma, hoja 2026): Elecciones en España de Santiago Simons (29/11, en curso), Reunión Trump–Xi–Putin con Politicly (2/12, edición), El HAL Tejas de Stefano Boubeta (7/12, edición), Polymarket de Santiago Simons (14/12), África de Lautaro Badilla Gomez con Repensar la Argentina y CEDEMA (21/12), Simpsons y Recap 2026 con Prisma. Subir solo las que estén en "Publicado".
+- **Redes de autores**: falta LinkedIn (solo pasaron el nombre) de Lourdes Torres, Cecile Fabian-Fränkel, Ivo Trošelj, Elvira Zavalía y Máximo Galliani. Sin ninguna red: Nahuel Nores (confirmado) y Luisina Raimondi (preguntar). Karina Herrera no figura en la planilla (preguntar). Kevin Bryan no tiene LinkedIn. Para cuentas institucionales se usa la personal del autor.
+- **Voluntarios**: cargados Comunicación y Diseño, Académica, Lucia Sol Martin y Martina Ayelén Rein; faltan las demás secretarías. Si el nombre de firma difiere, usar el campo `autor`.
+- **Botón "¿Querés escribir en Panorama?"**: vincularlo cuando exista el formulario (`links.formularioEscribir`).
+- **Revisión con el equipo**: fotos de portada de las notas y regiones asignadas a las 147 notas viejas (asignadas por tema en nov. 2026).
+- **Notas con versión extensa o borradores en el documento**: Motosierra en Vietnam, Caos en Nepal, Alianza China–Corea–Japón, Reunión OCS, Tercera Era Nuclear, Artemis II, Acuerdo Argentina–EEUU.
+- **Next.js**: cada compilación avisa de una vulnerabilidad y pide actualizar; la primera vez corta la compilación ("SecurityFatalError") y al repetir `npm run build` pasa. No se actualizó; preguntar antes de hacerlo.
+- **Ramas viejas** de mockups (`mockup-*`) ya publicadas: se pueden borrar si el usuario quiere.
 
-- Voluntarios: cargados Comunicación y Diseño, Académica, Lucia Sol Martin y Martina Ayelén Rein (Asuntos Institucionales y Proyectos). Faltan el resto de las secretarías. Si el nombre de firma de notas difiere, usar el campo `autor`.
+## Cómo se trabaja
 
-- Vincular el botón "¿Querés escribir en Panorama?" cuando exista el formulario.
-- Autores sin ninguna red: Nahuel Nores (confirmado en la planilla "Autores sin redes - Notas Panorama"). Kevin Bryan no tiene LinkedIn. Para cuentas institucionales (geograficahistoria1, internacionalizarse) se usa la personal del autor. Karina Herrera no figura en la planilla y sigue sin redes (preguntar).
-- Notas para revisar por tener versión extensa o borradores en el documento: Motosierra en Vietnam, Caos en Nepal, Alianza China–Corea–Japón, Reunión OCS, Tercera Era Nuclear, Artemis II, Acuerdo Argentina–EEUU.
-- Mapas mensuales ("Mapa de Enero…" en el cronograma, sin documento): todavía no están en el sitio; el equipo quiere sumarlos (próximo trabajo). Del resto de lo marcado "Publicado" y no subido (Substack/Politicly, Argentina vs Suiza) no interesa nada.
-- Fuente de las notas: hoja "Cronograma y temáticas abordadas" en el Drive (cada fila enlaza al documento de la publicación).
+- Notas nuevas: leer la fila del cronograma ("Cronograma y temáticas abordadas" en el Drive; cada fila enlaza al documento), tomar el texto del documento (sin bibliografía ni comentarios internos), autor y colaboración del cronograma, región según el tema, foto de Commons (método abajo). Si el primer párrafo repite el resumen, no repetirlo.
+- Fotos de notas: buscar candidatas en Wikimedia Commons (el usuario prefiere Commons, no Openverse), armar hoja de contactos, elegir una, publicar. Scripts en `scripts/imagenes/` (copiarlos al scratchpad y correrlos con `python3 -I`): `candidatas.py` (Wikimedia; limita, 429, tarda), `ov_candidatas.py` (Openverse/Flickr, solo si se pide), `agregar.py` (archivo puntual), `aplicar.py carpeta repo slug=índice[:altura 0-1][:autor]` (la clave del cand.json tiene que ser el slug). Si el título nombra a dos personas sin foto juntas, se puede componer mitad y mitad.
+- Fotos de equipo: cuadradas 600×600, con zoom parecido al de Stefano y Karina (cara y hombros llenando el cuadro).
+- Cambios de diseño: armar mockup en una rama aparte, mandar capturas, publicar recién con el ok, de a una sección.
