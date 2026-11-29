@@ -18,6 +18,7 @@ export const nav = [
   { href: "/notas", label: "Notas" },
   { href: "/#que-hacemos", label: "Qué hacemos" },
   { href: "/#quienes-somos", label: "Quiénes somos" },
+  { href: "/mapas", label: "Mapas" },
   { href: "/equipo", label: "Equipo" },
   { href: "/#sumate", label: "Sumate" },
 ];
