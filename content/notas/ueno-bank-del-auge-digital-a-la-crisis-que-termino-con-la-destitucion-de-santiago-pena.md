@@ -10,8 +10,6 @@ credito: Foto: U.S. Air Force / Wikimedia Commons (dominio público)
 creditoUrl: https://commons.wikimedia.org/wiki/File:Paraguayuan_President_awards_Order_of_Merit_to_The_Adjutant_General,_Massachusetts_National_Guard_(9002490).jpg
 ---
 
-El colapso de Ueno Bank desencadenó en pocos días una crisis financiera, judicial y política que modificó el escenario paraguayo. La decisión del Banco Central del Paraguay (BCP) de iniciar el procedimiento de resolución de la entidad dejó inicialmente a millones de clientes sin acceso a sus cuentas, abrió una investigación sobre presuntas irregularidades financieras y terminó alcanzando a la máxima autoridad política del país, el entonces presidente Santiago Peña, quien fue destituido mediante juicio político el 6 de noviembre.
-
 El caso combina varios planos. Por un lado, el crecimiento extraordinariamente rápido de un banco que había nacido con una propuesta de inclusión y digitalización financiera. Por otro, las irregularidades que comenzaron a surgir en torno a préstamos otorgados a empresas vinculadas, la presencia de fondos públicos dentro de la entidad y los estrechos vínculos entre sus antiguos directivos y las autoridades encargadas de supervisarla. A esto se suma ahora una pregunta central para los casi dos millones de depositantes alcanzados por el operativo estatal: cuánto dinero podrán recuperar y cuándo.
 
 ## Origen del banco

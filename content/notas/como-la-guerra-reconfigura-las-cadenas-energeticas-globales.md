@@ -10,8 +10,6 @@ credito: Foto: Gordon Leggett / Wikimedia Commons (CC BY-SA 4.0)
 creditoUrl: https://commons.wikimedia.org/wiki/File:2022-09-04_01_ACADIAN_-_IMO_9298715_tanker_%E2%80%93_St._John%E2%80%99s_NL_Canada.jpg
 ---
 
-La guerra entre Estados Unidos, Israel e Irán no impacta solo en Medio Oriente. También afecta infraestructuras clave del sistema energético internacional. Cuando aumenta el riesgo sobre producción y tránsito, aumenta también la presión sobre la economía global.
-
 ## Petróleo
 
 Tras el inicio de la ofensiva de Estados Unidos-Israel contra Irán, y el cierre virtual del estrecho de Ormuz, el mercado reaccionó con fuerza: el petróleo Brent pasó de 60,75 a 109,69 USD por barril. La energía sigue siendo uno de los canales más directos entre la guerra y economía global.

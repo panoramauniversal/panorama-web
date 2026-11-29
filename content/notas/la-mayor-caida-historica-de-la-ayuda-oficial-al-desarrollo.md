@@ -10,8 +10,6 @@ credito: Foto: autor desconocido / Wikimedia Commons (CC BY-SA 4.0)
 creditoUrl: https://commons.wikimedia.org/wiki/File:USAid_Books_in_Chichewa_for_standard_5.jpg
 ---
 
-“En un contexto global cada vez más fragmentado y competitivo, marcado por tensiones geopolíticas y una creciente reorientación de recursos hacia seguridad y defensa, los datos preliminares de la OCDE 2025 muestran una caída histórica de los flujos de Ayuda Oficial al Desarrollo (AOD).”
-
 Tras una caída del 6.1% en 2024, los flujos de AOD volvieron a caer en 2025 un 23.1%, pasando de USD 214.6 mil millones movilizados en 2024 a USD 174.3 mil millones en 2025.
 
 Esto implica un retorno a niveles registrados al inicio de la Agenda 2030, ampliando aún más la brecha entre los recursos que se aportan y los necesarios para avanzar en el cumplimiento de los ODS.

@@ -11,8 +11,6 @@ creditoUrl: https://commons.wikimedia.org/wiki/File:La_Bombonera_-_Buenos_Aires_
 
 ## Introducción
 
-Después de los inconvenientes generados entre la AFA y el Gobierno Nacional por el ingreso de las SAD (Sociedades Anónimas Deportivas) al fútbol argentino. Claudio Tapia (Presidente de la AFA), denunció al gobierno de Milei ante la Justicia, por la obligación en la modificación del estatuto. El día lunes la Justicia Federal dictaminó un fallo a favor de la AFA en dónde el DNU 70/23, que traería este modelo, no entrará en vigencia hasta nuevo aviso.
-
 A raíz de lo ocurrido, en este post se compararán ambos modelos deportivos, uno histórico cómo el argentino con el caso de los gerenciamientos involucrados en hechos insólitos durante la década de los 90 y 2000. Y el modelo privado inglés en los 2000 hasta la actualidad, a través de grandes inversores ya sea de la política internacional cómo del rubro económico-empresarial.
 
 ## Tema Clubes Asociación Civil en Argentina
