@@ -238,7 +238,7 @@ export function MailLink({ mail, className = "" }: { mail: string; className?: s
   );
 }
 
-// Invitación a escribir en Panorama. Cuando haya formulario, se carga en links.formularioEscribir.
+// Invitación a escribir en Panorama. El link está en links.formularioEscribir.
 export function BotonEscribir({ light = false }: { light?: boolean }) {
   const estilo = light
     ? "border-oro bg-oro text-tierra hover:bg-crema hover:border-crema"

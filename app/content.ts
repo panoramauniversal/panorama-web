@@ -9,8 +9,9 @@ export const redes = [
 export const links = {
   formularioVoluntariado:
     "https://docs.google.com/forms/d/e/1FAIpQLScPB7VfdphzHbjgOCuUuBnSWqh2wJkUVkjMUvhZdec7A70OdA/viewform",
-  // Formulario para quienes quieren escribir en Panorama. Mientras esté vacío, el botón no lleva a ningún lado.
-  formularioEscribir: "",
+  // Formulario "¿Querés escribir en Panorama Universal?" (Drive del equipo).
+  formularioEscribir:
+    "https://docs.google.com/forms/d/1a6xyxdglh4rHe_OCTXLotr6fhyKeaiz8OGtDKN4NZ4E/viewform",
 };
 
 export const nav = [

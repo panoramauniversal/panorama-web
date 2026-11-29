@@ -11,7 +11,7 @@ Sitio en español rioplatense (voseo) de Panorama Universal. Producción: https:
 
 ## Contenido y dónde se edita
 
-- `app/content.ts`: textos de la portada, redes, links (`formularioVoluntariado`, `formularioEscribir` vacío hasta que haya formulario), menú.
+- `app/content.ts`: textos de la portada, redes, links (`formularioVoluntariado`, `formularioEscribir`, el formulario "¿Querés escribir en Panorama Universal?" del Drive), menú.
 - `app/equipo.ts`: áreas e integrantes (nombre, cargo, bio, foto, linkedin, instagram). Fotos en `public/equipo/`, cuadradas 600×600 y centradas en la cara.
 - `content/notas/*.md`: una nota por archivo, con encabezado `titulo`, `fecha` (AAAA-MM-DD), `region` (obligatoria, una de: Argentina, América del Sur, Centroamérica y Caribe, América del Norte, Europa, Medio Oriente, África, Asia, Global; se usa en las tarjetas y en el filtro de /notas), `autores` (separados por `,`, ` y ` o ` e `), `colaboracion` (opcional), `resumen`. Cuerpo con `## subtítulos`, párrafos, `**negrita**`, `*cursiva*`.
 - `app/voluntarios.ts`: voluntarios (nombre, área, foto/redes opcionales). Se ven en `/equipo/voluntariado/voluntarios`, solo enlazada desde el botón "Nuestros voluntarios" de Voluntariado.
@@ -37,7 +37,6 @@ Sitio en español rioplatense (voseo) de Panorama Universal. Producción: https:
 - **Notas que vienen** (cronograma, hoja 2026): Elecciones en España de Santiago Simons (29/11, en curso), Reunión Trump–Xi–Putin con Politicly (2/12, edición), El HAL Tejas de Stefano Boubeta (7/12, edición), Polymarket de Santiago Simons (14/12), África de Lautaro Badilla Gomez con Repensar la Argentina y CEDEMA (21/12), Simpsons y Recap 2026 con Prisma. Subir solo las que estén en "Publicado".
 - **Redes de autores**: falta LinkedIn (solo pasaron el nombre) de Lourdes Torres, Cecile Fabian-Fränkel, Ivo Trošelj, Elvira Zavalía y Máximo Galliani. Sin ninguna red: Nahuel Nores (confirmado) y Luisina Raimondi (preguntar). Karina Herrera no figura en la planilla (preguntar). Kevin Bryan no tiene LinkedIn. Para cuentas institucionales se usa la personal del autor.
 - **Voluntarios**: cargados Comunicación y Diseño, Académica, Lucia Sol Martin y Martina Ayelén Rein; faltan las demás secretarías. Si el nombre de firma difiere, usar el campo `autor`.
-- **Botón "¿Querés escribir en Panorama?"**: vincularlo cuando exista el formulario (`links.formularioEscribir`).
 - **Revisión con el equipo**: fotos de portada de las notas y regiones asignadas a las 147 notas viejas (asignadas por tema en nov. 2026).
 - **Notas con versión extensa o borradores en el documento**: Motosierra en Vietnam, Caos en Nepal, Alianza China–Corea–Japón, Reunión OCS, Tercera Era Nuclear, Artemis II, Acuerdo Argentina–EEUU.
 - **Next.js**: cada compilación avisa de una vulnerabilidad y pide actualizar; la primera vez corta la compilación ("SecurityFatalError") y al repetir `npm run build` pasa. No se actualizó; preguntar antes de hacerlo.
