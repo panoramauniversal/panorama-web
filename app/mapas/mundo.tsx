@@ -420,7 +420,7 @@ export function MapaInteractivo({
               ))}
             </div>
             {elegido.fuente && (
-              <p className="mt-6 text-sm text-tierra-suave">Cartografía: {elegido.fuente}.</p>
+              <p className="mt-6 text-sm text-tierra-suave">Fuente: {elegido.fuente}.</p>
             )}
           </div>
         </article>
