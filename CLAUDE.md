@@ -35,7 +35,7 @@ Sitio en español rioplatense (voseo) de Panorama Universal. Producción: https:
 
 ## Pendientes (actualizado 30/11/2026)
 
-- **Mapas mensuales**: faltan los copys de mayo a septiembre (opcionales; las placas ya traen la información). Noviembre está en edición y diciembre ("El mundo en 2027") todavía no está definido. Del resto de lo marcado "Publicado" y no subido (Substack/Politicly, Argentina vs Suiza) no interesa nada.
+- **Mapas mensuales**: enero–octubre completos (mayo–octubre armados con los PDF de los carruseles del Drive y el documento de investigaciones). Noviembre está en edición y diciembre ("El mundo en 2027") todavía no está definido. Del resto de lo marcado "Publicado" y no subido (Substack/Politicly, Argentina vs Suiza) no interesa nada.
 - **Notas que vienen** (cronograma, hoja 2026): Elecciones en España de Santiago Simons (29/11, en curso), Reunión Trump–Xi–Putin con Politicly (2/12, edición), El HAL Tejas de Stefano Boubeta (7/12, edición), Polymarket de Santiago Simons (14/12), África de Lautaro Badilla Gomez con Repensar la Argentina y CEDEMA (21/12), Simpsons y Recap 2026 con Prisma. Subir solo las que estén en "Publicado".
 - **Redes de autores**: falta LinkedIn (solo pasaron el nombre) de Lourdes Torres, Cecile Fabian-Fränkel, Ivo Trošelj, Elvira Zavalía y Máximo Galliani. Sin ninguna red: Nahuel Nores (confirmado) y Luisina Raimondi (preguntar). Karina Herrera no figura en la planilla (preguntar). Kevin Bryan no tiene LinkedIn. Para cuentas institucionales se usa la personal del autor.
 - **Voluntarios**: cargados Comunicación y Diseño, Académica, Lucia Sol Martin y Martina Ayelén Rein; faltan las demás secretarías. Si el nombre de firma difiere, usar el campo `autor`.

@@ -231,7 +231,7 @@ export function MapaInteractivo({
             {/* Ruta del mes elegido */}
             {elegido?.ruta && (
               <polyline
-                points={elegido.puntosPx.map((p) => p.px.join(",")).join(" ")}
+                points={elegido.puntosPx.filter((p) => !p.menor).map((p) => p.px.join(",")).join(" ")}
                 fill="none"
                 stroke="var(--color-oro)"
                 strokeWidth={1.5}
