@@ -98,8 +98,15 @@ export const mapas: MapaDelMes[] = [
   {
     anio: 2026,
     mes: 4,
-    titulo: "El estrecho de Taiwán",
-    bajada: "Una ruta clave entre el Pacífico occidental y el resto del mundo, en una zona de alta sensibilidad geopolítica y presencia militar.",
+    titulo: "Estrecho de Taiwán: el epicentro de la disputa entre grandes potencias",
+    bajada:
+      "Una franja marítima que separa a Taiwán de China continental y se convirtió en un eje central de la competencia entre Estados Unidos y China en Asia-Pacífico.",
+    texto: [
+      "Este mes se pone el foco en el Estrecho de Taiwán, uno de los puntos más sensibles y estratégicos del sistema internacional actual. Esta franja marítima de aproximadamente 180 kilómetros separa a Taiwán de China continental, pero su relevancia excede lo geográfico: se ha convertido en un eje central de la competencia entre Estados Unidos y China por el equilibrio de poder en Asia-Pacífico.",
+      "Para Beijing, Taiwán es una provincia separatista cuya reunificación considera irrenunciable, incluso por la fuerza si fuera necesario. Para Washington, en cambio, la estabilidad del estrecho resulta clave para la seguridad regional, la credibilidad de sus alianzas asiáticas y la contención estratégica de China. Esta tensión se refleja en ejercicios militares chinos, patrullajes navales, ventas de armas estadounidenses a Taiwán y crecientes maniobras de disuasión en la zona.",
+      "El estrecho también posee una dimensión económica crítica: por allí circula una parte sustancial del comercio marítimo global, y Taiwán alberga a TSMC, líder mundial en semiconductores avanzados, esenciales para industrias que van desde inteligencia artificial hasta defensa. Cualquier crisis en la zona tendría impacto inmediato sobre cadenas de suministro, mercados financieros y estabilidad tecnológica global.",
+      "El Estrecho de Taiwán no es solo una frontera marítima; es uno de los principales puntos de fricción del siglo XXI, donde convergen soberanía, tecnología, seguridad internacional y la disputa estructural entre Estados Unidos y China por el orden global.",
+    ],
     region: "Asia",
     centro: [119, 22],
     zoom: 6,
