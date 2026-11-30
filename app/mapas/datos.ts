@@ -2,7 +2,13 @@
 // centro = [longitud, latitud] adonde se acerca el mapa; zoom = cuánto (1 = mundo entero).
 // puntos = lugares marcados; ruta = línea opcional entre puntos (en orden).
 
-export type Punto = { nombre: string; coord: [number, number]; detalle?: string; menor?: boolean };
+export type Punto = {
+  nombre: string;
+  coord: [number, number];
+  detalle?: string;
+  menor?: boolean; // punto chico, sin detalle
+  posicion?: "izquierda" | "arriba" | "abajo" | "izquierda-arriba" | "izquierda-abajo"; // dónde va el nombre (por defecto, a la derecha)
+};
 
 // Países pintados en el acercamiento (nombres en inglés, como en world-atlas).
 export type GrupoPaises = { etiqueta: string; color: string; paises: string[] };
@@ -50,6 +56,9 @@ export const mapas: MapaDelMes[] = [
     region: "América del Norte",
     centro: [-40, 68],
     zoom: 3,
+    grupos: [
+      { etiqueta: "Groenlandia (Dinamarca)", color: "#b5543a", paises: ["Greenland"] },
+    ],
     puntos: [
       { nombre: "Groenlandia", coord: [-42, 72], detalle: "Región autónoma de Dinamarca" },
       { nombre: "Base aérea Thule", coord: [-68.7, 76.5], detalle: "Estados Unidos" },
@@ -74,6 +83,10 @@ export const mapas: MapaDelMes[] = [
     centro: [33, 48],
     zoom: 4,
     marcador: [34, 48.5],
+    grupos: [
+      { etiqueta: "Ucrania", color: "#d9a441", paises: ["Ukraine"] },
+      { etiqueta: "Rusia", color: "#b8352b", paises: ["Russia"] },
+    ],
     puntos: [
       { nombre: "Kiev", coord: [30.5, 50.45] },
       { nombre: "Járkov", coord: [36.23, 49.99] },
@@ -98,6 +111,10 @@ export const mapas: MapaDelMes[] = [
     region: "Medio Oriente",
     centro: [55, 26],
     zoom: 5,
+    grupos: [
+      { etiqueta: "Irán", color: "#b8352b", paises: ["Iran"] },
+      { etiqueta: "Península arábiga sobre el estrecho", color: "#d9a441", paises: ["Oman", "United Arab Emirates"] },
+    ],
     puntos: [{ nombre: "Estrecho de Ormuz", coord: [56.3, 26.6] }],
     fuente: "cifras de la EIA y la AIE",
     datos: [
@@ -122,6 +139,10 @@ export const mapas: MapaDelMes[] = [
     region: "Asia",
     centro: [119, 22],
     zoom: 6,
+    grupos: [
+      { etiqueta: "China", color: "#b8352b", paises: ["China"] },
+      { etiqueta: "Taiwán", color: "#d9a441", paises: ["Taiwan"] },
+    ],
     puntos: [
       { nombre: "Taiwán", coord: [121, 23.7] },
       { nombre: "Mar de China Meridional", coord: [114, 13] },
@@ -144,8 +165,11 @@ export const mapas: MapaDelMes[] = [
     zoom: 1.5,
     marcador: [-23.5, 14.9],
     ruta: true,
+    grupos: [
+      { etiqueta: "Países con casos vinculados o monitoreo activo", color: "#b5543a", paises: ["Argentina", "United States of America", "Spain", "France", "Netherlands", "South Africa"] },
+    ],
     puntos: [
-      { nombre: "Ushuaia", coord: [-68.3, -54.8], detalle: "Salida del crucero MV Hondius" },
+      { nombre: "Ushuaia", coord: [-68.3, -54.8], detalle: "Salida del crucero MV Hondius", posicion: "arriba" },
       { nombre: "Cabo Verde", coord: [-23.5, 14.9], detalle: "Escala en el Atlántico" },
       { nombre: "Tenerife", coord: [-16.25, 28.46], detalle: "Principal nodo sanitario" },
       { nombre: "Madrid", coord: [-3.7, 40.4], detalle: "Nuevos casos a fin de mayo" },
@@ -179,12 +203,15 @@ export const mapas: MapaDelMes[] = [
     region: "América del Norte",
     centro: [-98, 38],
     zoom: 2.6,
+    grupos: [
+      { etiqueta: "Países sede", color: "#b5543a", paises: ["Canada", "United States of America", "Mexico"] },
+    ],
     puntos: [
       { nombre: "Ciudad de México", coord: [-99.1, 19.4], detalle: "Estadio Azteca" },
       { nombre: "Los Ángeles", coord: [-118.2, 34.0], detalle: "SoFi Stadium" },
       { nombre: "Dallas", coord: [-96.8, 32.8], detalle: "AT&T Stadium" },
-      { nombre: "Nueva York", coord: [-74.0, 40.7] },
-      { nombre: "Toronto", coord: [-79.4, 43.7] },
+      { nombre: "Nueva York", coord: [-74.0, 40.7], posicion: "abajo" },
+      { nombre: "Toronto", coord: [-79.4, 43.7], posicion: "izquierda-arriba" },
       { nombre: "Vancouver", coord: [-123.1, 49.3] },
       { nombre: "Seattle", coord: [-122.3, 47.6], menor: true },
       { nombre: "San Francisco", coord: [-122.4, 37.8], menor: true },
@@ -192,8 +219,8 @@ export const mapas: MapaDelMes[] = [
       { nombre: "Houston", coord: [-95.4, 29.8], menor: true },
       { nombre: "Atlanta", coord: [-84.4, 33.75], menor: true },
       { nombre: "Miami", coord: [-80.2, 25.8], menor: true },
-      { nombre: "Boston", coord: [-71.1, 42.4], menor: true },
-      { nombre: "Filadelfia", coord: [-75.2, 39.95], menor: true },
+      { nombre: "Boston", coord: [-71.1, 42.4], menor: true, posicion: "arriba" },
+      { nombre: "Filadelfia", coord: [-75.2, 39.95], menor: true, posicion: "izquierda" },
       { nombre: "Monterrey", coord: [-100.3, 25.7], menor: true },
       { nombre: "Guadalajara", coord: [-103.35, 20.67], menor: true },
     ],
@@ -236,9 +263,18 @@ export const mapas: MapaDelMes[] = [
       },
     ],
     puntos: [
-      { nombre: "Argentina", coord: [-58.4, -34.6], detalle: "Derecha libertaria (Milei)" },
-      { nombre: "El Salvador", coord: [-89.2, 13.7], detalle: "Derecha de seguridad (Bukele)" },
-      { nombre: "Ecuador", coord: [-78.5, -0.2], detalle: "Derecha tecnocrática (Noboa)" },
+      { nombre: "Argentina", coord: [-64.5, -35], detalle: "Derecha libertaria (Milei)" },
+      { nombre: "Chile", coord: [-70.8, -27], posicion: "izquierda" },
+      { nombre: "Bolivia", coord: [-64.7, -16.7] },
+      { nombre: "Paraguay", coord: [-58.2, -23.2] },
+      { nombre: "Perú", coord: [-75, -9.5], posicion: "izquierda" },
+      { nombre: "Ecuador", coord: [-78.4, -1.4], detalle: "Derecha tecnocrática (Noboa)", posicion: "izquierda" },
+      { nombre: "Colombia", coord: [-73.3, 4.3], posicion: "abajo" },
+      { nombre: "Panamá", coord: [-80.1, 8.6], posicion: "arriba" },
+      { nombre: "Costa Rica", coord: [-84.1, 10], posicion: "izquierda-abajo" },
+      { nombre: "Honduras", coord: [-86.6, 14.9], posicion: "arriba" },
+      { nombre: "El Salvador", coord: [-88.9, 13.7], detalle: "Derecha de seguridad (Bukele)", posicion: "izquierda-arriba" },
+      { nombre: "Rep. Dominicana", coord: [-70.4, 18.9] },
     ],
     texto: [
       "Actualmente, 12 de los 20 países que conforman América Latina están gobernados por administraciones de orientación política de derecha.",
@@ -263,6 +299,11 @@ export const mapas: MapaDelMes[] = [
     centro: [20, 0],
     zoom: 1,
     marcador: [121.0, -8.6],
+    grupos: [
+      { etiqueta: "Magnitud 7 o más", color: "#b8352b", paises: ["Colombia", "Indonesia", "Peru"] },
+      { etiqueta: "Magnitud 6 a 6,9", color: "#d9822b", paises: ["Philippines", "Japan"] },
+      { etiqueta: "Magnitud 5 a 5,9", color: "#cfa93f", paises: ["New Zealand", "China", "Fiji", "Taiwan", "Papua New Guinea", "El Salvador", "Nepal", "Afghanistan", "Spain", "Pakistan", "Mexico", "Kyrgyzstan", "Egypt"] },
+    ],
     puntos: [
       { nombre: "Colombia", coord: [-76.6, 4.9], detalle: "7,4 · 10/8 · 331 muertos" },
       { nombre: "Indonesia", coord: [121.0, -8.6], detalle: "7,7 · 14/8 · 111 muertos" },
@@ -303,6 +344,10 @@ export const mapas: MapaDelMes[] = [
     region: "Medio Oriente",
     centro: [43, 15],
     zoom: 6,
+    grupos: [
+      { etiqueta: "Yemen", color: "#b5543a", paises: ["Yemen"] },
+      { etiqueta: "Costa africana del estrecho", color: "#d9a441", paises: ["Eritrea", "Djibouti"] },
+    ],
     puntos: [
       { nombre: "Bab el-Mandeb", coord: [43.4, 12.6], detalle: "Moca e isla Perim, tomadas el 9 y 10/9" },
       { nombre: "Moca", coord: [43.25, 13.32], menor: true },
@@ -333,6 +378,9 @@ export const mapas: MapaDelMes[] = [
     centro: [9, 47],
     zoom: 4.4,
     marcador: [1, 46.5],
+    grupos: [
+      { etiqueta: "Países con múltiples focos de protesta", color: "#b8352b", paises: ["France", "Belgium", "Italy", "Albania", "Greece", "Germany", "Spain", "Serbia"] },
+    ],
     puntos: [
       { nombre: "Francia", coord: [2.35, 48.86], detalle: "Plan de 4.000 M€" },
       { nombre: "Bélgica", coord: [4.35, 50.85] },

@@ -254,30 +254,35 @@ export function MapaInteractivo({
               />
             )}
 
-            {/* Detalle del mes elegido */}
-            {elegido?.puntosPx.map((p) =>
-              p.menor ? (
+            {/* Detalle del mes elegido (los textos llevan un borde oscuro para leerse sobre los países pintados) */}
+            {elegido?.puntosPx.map((p) => {
+              const izq = p.posicion?.startsWith("izquierda") ?? false;
+              const dy = p.posicion?.endsWith("arriba") ? (p.detalle ? -26 : -14) : p.posicion?.endsWith("abajo") ? 16 : 0;
+              const x = izq ? (p.menor ? -7 : -15) : p.menor ? 7 : 15;
+              const ancla = izq ? "end" : "start";
+              const halo = { stroke: "#2b190f", strokeWidth: 3, paintOrder: "stroke" as const, strokeLinejoin: "round" as const };
+              return p.menor ? (
                 <g key={p.nombre} transform={`translate(${p.px[0]} ${p.px[1]}) scale(${1 / k})`}>
-                  <circle r={3.5} fill="none" stroke="var(--color-oro)" strokeWidth={1.5} />
-                  <text x={7} y={3.5} fill="var(--color-crema)" fillOpacity={0.6} fontSize={10}>
+                  <circle r={3.5} fill="#2b190f" stroke="var(--color-oro)" strokeWidth={1.5} />
+                  <text x={x} y={3.5 + dy} textAnchor={ancla} fill="var(--color-crema)" fontSize={10} {...halo}>
                     {p.nombre}
                   </text>
                 </g>
               ) : (
                 <g key={p.nombre} transform={`translate(${p.px[0]} ${p.px[1]}) scale(${1 / k})`}>
-                  <circle r={5} fill="var(--color-oro)" />
-                  <circle r={11} fill="none" stroke="var(--color-oro)" strokeOpacity={0.6} />
-                  <text x={15} y={4} fill="var(--color-crema)" fontSize={13} fontWeight={600}>
+                  <circle r={5} fill="var(--color-oro)" stroke="#2b190f" strokeWidth={1.5} />
+                  <circle r={11} fill="none" stroke="var(--color-oro)" strokeOpacity={0.7} />
+                  <text x={x} y={4 + dy} textAnchor={ancla} fill="var(--color-crema)" fontSize={13} fontWeight={600} {...halo}>
                     {p.nombre}
                   </text>
                   {p.detalle && (
-                    <text x={15} y={20} fill="var(--color-crema)" fillOpacity={0.7} fontSize={11}>
+                    <text x={x} y={20 + dy} textAnchor={ancla} fill="var(--color-crema)" fontSize={11} {...halo}>
                       {p.detalle}
                     </text>
                   )}
                 </g>
-              ),
-            )}
+              );
+            })}
 
             {/* Un punto por mes */}
             {!elegido &&
@@ -329,7 +334,7 @@ export function MapaInteractivo({
           </svg>
 
           {elegido && elegido.gruposPx.length > 0 && (
-            <ul className="absolute bottom-5 left-5 space-y-1 rounded-xl bg-tierra/90 px-3 py-2 text-xs text-crema sm:bottom-7 sm:left-7">
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 px-1 pr-16 text-xs text-crema/90">
               {elegido.gruposPx.map((g) => (
                 <li key={g.etiqueta} className="flex items-center gap-2">
                   <span className="h-3 w-5 rounded-sm" style={{ background: g.color }} />
@@ -338,6 +343,7 @@ export function MapaInteractivo({
               ))}
             </ul>
           )}
+
 
           <div className="absolute bottom-5 right-5 flex flex-col overflow-hidden rounded-full border border-crema/20 bg-tierra/90 text-crema sm:bottom-7 sm:right-7">
             <button onClick={() => zoom(1.6)} aria-label="Acercar" className="px-3 py-1.5 text-lg leading-none hover:text-oro">
