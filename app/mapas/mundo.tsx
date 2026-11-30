@@ -117,6 +117,17 @@ export function MapaInteractivo({
     if (anim.current) cancelAnimationFrame(anim.current);
   }, []);
 
+  // Si se entra con #2026-10 (por ejemplo, desde la portada), se abre ese mes.
+  useEffect(() => {
+    const c = window.location.hash.match(/^#(\d{4})-(\d{2})$/);
+    if (!c) return;
+    const m = mapas.find((x) => x.anio === Number(c[1]) && x.mes === Number(c[2]));
+    if (!m) return;
+    setAnio(m.anio);
+    enfocar(m);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     if (!ampliada) return;
     const cerrar = (e: KeyboardEvent) => e.key === "Escape" && setAmpliada(null);

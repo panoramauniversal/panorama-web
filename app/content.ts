@@ -16,9 +16,8 @@ export const links = {
 
 export const nav = [
   { href: "/notas", label: "Notas" },
-  { href: "/#que-hacemos", label: "Qué hacemos" },
-  { href: "/#quienes-somos", label: "Quiénes somos" },
   { href: "/mapas", label: "Mapas" },
+  { href: "/#quienes-somos", label: "Quiénes somos" },
   { href: "/equipo", label: "Equipo" },
   { href: "/#sumate", label: "Sumate" },
 ];
@@ -55,32 +54,6 @@ export const principios = [
     texto: "Busca herramientas para comprender la complejidad de la realidad internacional.",
   },
   { titulo: "Abierto", texto: "El diálogo es parte central de cómo construimos conocimiento." },
-];
-
-export const queHacemos = [
-  {
-    titulo: "Publicaciones y análisis",
-    texto:
-      "Desde mayo de 2024 publicamos todas las semanas notas sobre geopolítica, conflictos, elecciones, economía, tecnología y política exterior argentina, entre muchos otros temas.",
-  },
-  {
-    titulo: "Entrevistas y contenido audiovisual",
-    texto:
-      "Conversamos con protagonistas y especialistas, por ejemplo veteranos de Malvinas o diplomáticos.",
-  },
-  {
-    titulo: "Vinculación institucional",
-    texto:
-      "Visitamos embajadas y delegaciones, como la de la Unión Europea en Argentina, y trabajamos junto a organizaciones afines.",
-  },
-  {
-    titulo: "Charlas y eventos",
-    texto: "Ciclos de charlas, cafés debate y actividades de formación.",
-  },
-  {
-    titulo: "Panorama Informa",
-    texto: "Nuestro canal de novedades internacionales.",
-  },
 ];
 
 export const comunidad = {

@@ -4,6 +4,9 @@ import { BotonEscribir, Eyebrow, Footer, Header, Titulo, lineasHero } from "./co
 import { areas } from "./equipo";
 import { getNotas } from "./notas/datos";
 import { TarjetaNota } from "./notas/tarjeta";
+import { MapaAnimado } from "./mapas/animado";
+import { MESES } from "./mapas/datos";
+import { ALTO, ANCHO, getMundo } from "./mapas/geo";
 import {
   comunidad,
   hero,
@@ -11,9 +14,7 @@ import {
   mision,
   porQue,
   principios,
-  queHacemos,
   quienesSomos,
-  redes,
   sumate,
   vision,
 } from "./content";
@@ -143,45 +144,68 @@ function PorQue() {
   );
 }
 
-function QueHacemos() {
+// Mapa del mes: el mapa del mundo animado con los temas del año y el último mapa.
+function MapaDelMes() {
+  const { tierra, reticula, contorno, mapas } = getMundo();
+  const anio = Math.max(...mapas.map((m) => m.anio));
+  const delAnio = mapas.filter((m) => m.anio === anio).sort((a, b) => a.mes - b.mes);
+  const ultimo = delAnio[delAnio.length - 1];
+  if (!ultimo) return null;
+  const clave = `${ultimo.anio}-${String(ultimo.mes).padStart(2, "0")}`;
   return (
-    <section id="que-hacemos" className="bg-tierra text-crema">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-        <Eyebrow light>Qué hacemos</Eyebrow>
-        <Titulo light cursiva="Análisis, diálogo">y comunidad</Titulo>
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-crema/10 sm:grid-cols-2 lg:grid-cols-3">
-          {queHacemos.map((item, i) => (
-            <li key={item.titulo} className="flex min-h-56 flex-col justify-between gap-8 bg-tierra p-7">
-              <span className="font-serif text-3xl italic text-oro">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="text-xl font-semibold">{item.titulo}</h3>
-                <p className="mt-2 text-crema/75">{item.texto}</p>
-              </div>
-            </li>
-          ))}
-          <li className="flex min-h-56 flex-col justify-between gap-8 bg-oro p-7 text-tierra">
-            <span className="font-serif text-3xl italic">06</span>
-            <div>
-              <h3 className="text-xl font-semibold">Seguinos</h3>
-              <p className="mt-2">Enterate de cada nueva publicación y actividad.</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {redes.map((r) => (
-                  <a
-                    key={r.nombre}
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full bg-tierra px-4 py-2 text-sm font-semibold text-crema transition hover:bg-crema hover:text-tierra"
-                  >
-                    {r.nombre}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </li>
-        </ol>
+    <section id="mapas" className="relative overflow-hidden bg-tierra text-crema">
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={lineasHero} />
+      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-crema/20 pb-5">
+          <div>
+            <Eyebrow light>Mapa del mes</Eyebrow>
+            <Titulo light cursiva="El mundo">mes a mes</Titulo>
+          </div>
+          <Link
+            href="/mapas"
+            className="text-sm font-semibold underline underline-offset-4 transition hover:text-oro"
+          >
+            Ver todos los mapas →
+          </Link>
+        </div>
+
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <MapaAnimado
+            ancho={ANCHO}
+            alto={ALTO}
+            tierra={tierra}
+            reticula={reticula}
+            contorno={contorno}
+            mapas={delAnio}
+          />
+
+          <div>
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-oro">
+              Último mapa · {MESES[ultimo.mes - 1]} {ultimo.anio}
+            </p>
+            <h3 className="mt-3 font-serif text-2xl font-medium italic leading-snug sm:text-3xl">
+              {ultimo.titulo}
+            </h3>
+            <p className="mt-3 text-crema/75">{ultimo.bajada}</p>
+            {ultimo.imagen && (
+              <Link href={`/mapas#${clave}`} className="group mt-6 block overflow-hidden rounded-2xl">
+                <Image
+                  src={ultimo.imagen}
+                  alt={`Mapa del mes de ${MESES[ultimo.mes - 1].toLowerCase()}`}
+                  width={1080}
+                  height={1350}
+                  className="h-48 w-full object-cover object-[center_75%] transition group-hover:scale-105"
+                />
+              </Link>
+            )}
+            <Link
+              href="/mapas"
+              className="mt-6 inline-block rounded-full bg-oro px-6 py-3 font-semibold text-tierra transition hover:bg-crema"
+            >
+              Explorar los mapas →
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -312,9 +336,9 @@ export default function Home() {
       <main>
         <Hero />
         <UltimasNotas />
+        <MapaDelMes />
         <QuienesSomos />
         <PorQue />
-        <QueHacemos />
         <Comunidad />
         <Sumate />
       </main>
