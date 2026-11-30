@@ -33,6 +33,7 @@ export function MapaInteractivo({
   const delAnio = mapas.filter((m) => m.anio === anio).sort((a, b) => a.mes - b.mes);
   const [mes, setMes] = useState<number | null>(null);
   const [encima, setEncima] = useState<number | null>(null);
+  const [ampliada, setAmpliada] = useState<string | null>(null);
   const elegido = delAnio.find((m) => m.mes === mes) ?? null;
 
   const mundo: Vista = { x: 0, y: 0, w: ancho, h: alto };
@@ -115,6 +116,13 @@ export function MapaInteractivo({
   useEffect(() => () => {
     if (anim.current) cancelAnimationFrame(anim.current);
   }, []);
+
+  useEffect(() => {
+    if (!ampliada) return;
+    const cerrar = (e: KeyboardEvent) => e.key === "Escape" && setAmpliada(null);
+    window.addEventListener("keydown", cerrar);
+    return () => window.removeEventListener("keydown", cerrar);
+  }, [ampliada]);
 
   const k = ancho / vista.w; // cuánto está acercado
   const acercado = k > 1.05;
@@ -284,8 +292,8 @@ export function MapaInteractivo({
               {elegido.datos.length > 0 && (
               <dl className="mt-6 space-y-3 border-t border-tierra/10 pt-5">
                 {elegido.datos.map((d) => (
-                  <div key={d.texto} className="flex items-baseline gap-3">
-                    <dt className="min-w-16 whitespace-nowrap font-serif text-2xl font-medium text-oro">{d.valor}</dt>
+                  <div key={d.texto} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-3">
+                    <dt className="whitespace-nowrap font-serif text-2xl font-medium text-oro">{d.valor}</dt>
                     <dd className="text-sm">{d.texto}</dd>
                   </div>
                 ))}
@@ -298,9 +306,26 @@ export function MapaInteractivo({
                 </a>
               )}
 
-              <div className="mt-6 flex aspect-[1080/566] items-center justify-center rounded-2xl border-2 border-dashed border-tierra/15 bg-crema p-4 text-center text-xs text-tierra-suave">
-                Acá va la placa del mes que arma Comunicación (se abre en grande al tocarla)
-              </div>
+              {elegido.imagen ? (
+                <button
+                  onClick={() => setAmpliada(elegido.imagen!)}
+                  className="group mt-6 block w-full overflow-hidden rounded-2xl border border-tierra/10 text-left"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={elegido.imagen}
+                    alt={`Mapa del mes de ${MESES[elegido.mes - 1].toLowerCase()}: ${elegido.titulo}`}
+                    className="max-h-80 w-full object-cover object-top transition group-hover:opacity-90"
+                  />
+                  <span className="block bg-crema px-4 py-2 text-xs font-semibold text-tierra-suave group-hover:text-oro">
+                    Ver el mapa completo ⤢
+                  </span>
+                </button>
+              ) : (
+                <div className="mt-6 flex aspect-[1080/566] items-center justify-center rounded-2xl border-2 border-dashed border-tierra/15 bg-crema p-4 text-center text-xs text-tierra-suave">
+                  Falta la placa de este mes
+                </div>
+              )}
 
               {elegido.notas.length > 0 && (
                 <div className="mt-6 border-t border-tierra/10 pt-5">
@@ -365,6 +390,45 @@ export function MapaInteractivo({
           );
         })}
       </div>
+
+      {/* Texto completo del mapa elegido */}
+      {elegido && (elegido.texto || elegido.imagen) && (
+        <article className="mt-14 grid gap-10 border-t border-tierra/10 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          {elegido.imagen && (
+            <button onClick={() => setAmpliada(elegido.imagen!)} className="self-start overflow-hidden rounded-3xl">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={elegido.imagen} alt="" className="w-full transition hover:opacity-90" />
+            </button>
+          )}
+          <div>
+            <h2 className="text-3xl tracking-tight sm:text-4xl">
+              <span className="font-serif font-medium italic text-oro">El mapa</span>{" "}
+              <span className="font-bold">de {MESES[elegido.mes - 1].toLowerCase()}</span>
+            </h2>
+            <div className="mt-6 space-y-4 text-lg leading-relaxed">
+              {(elegido.texto ?? [elegido.bajada]).map((t) => (
+                <p key={t.slice(0, 30)}>{t}</p>
+              ))}
+            </div>
+          </div>
+        </article>
+      )}
+
+      {/* Mapa ampliado */}
+      {ampliada && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setAmpliada(null)}
+          className="fixed inset-0 z-[60] flex cursor-zoom-out items-center justify-center bg-tierra/90 p-4"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={ampliada} alt="" className="max-h-full max-w-full rounded-xl shadow-2xl" />
+          <button className="absolute right-5 top-5 rounded-full bg-crema px-4 py-2 text-sm font-semibold text-tierra">
+            Cerrar ✕
+          </button>
+        </div>
+      )}
     </section>
   );
 }

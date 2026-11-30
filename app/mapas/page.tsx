@@ -3,6 +3,8 @@ import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import mundo from "world-atlas/countries-110m.json";
+import { existsSync } from "fs";
+import path from "path";
 import { CabeceraPagina, Footer, Header } from "../components";
 import { getNotas } from "../notas/datos";
 import { mapas } from "./datos";
@@ -35,8 +37,10 @@ export default function MapasPage() {
   const notas = getNotas();
   const proyectados: MapaProyectado[] = mapas.map((m) => {
     const clave = `${m.anio}-${String(m.mes).padStart(2, "0")}`;
+    const archivo = `/mapas/${clave}.webp`;
     return {
       ...m,
+      imagen: m.imagen ?? (existsSync(path.join(process.cwd(), "public", archivo)) ? archivo : undefined),
       centroPx: proyeccion(m.centro) as [number, number],
       marcadorPx: proyeccion(m.marcador ?? m.centro) as [number, number],
       puntosPx: m.puntos.map((p) => ({ ...p, px: proyeccion(p.coord) as [number, number] })),

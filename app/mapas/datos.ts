@@ -16,7 +16,8 @@ export type MapaDelMes = {
   puntos: Punto[];
   ruta?: boolean;
   datos: { valor: string; texto: string }[];
-  imagen?: string; // placa del mes en public/mapas/
+  imagen?: string; // placa del mes en public/mapas/ (se pone sola si existe 2026-MM.webp)
+  texto?: string[]; // copy del posteo, un párrafo por elemento
   autores: string[];
   instagram?: string; // posteo con el carrusel completo
 };
@@ -30,12 +31,24 @@ export const mapas: MapaDelMes[] = [
   {
     anio: 2026,
     mes: 1,
-    titulo: "La disputa geopolítica de Groenlandia",
-    bajada: "Falta cargar el texto del mapa.",
+    titulo: "Groenlandia: el nuevo eje de la disputa geopolítica en el Ártico",
+    bajada:
+      "Un territorio clave en la reconfiguración del Ártico, donde convergen los intereses de Estados Unidos, China, Rusia y la Unión Europea.",
+    texto: [
+      "Este mes se pone el foco en Groenlandia, un territorio clave en la reconfiguración geopolítica del Ártico, donde convergen intereses estratégicos de Estados Unidos, China, Rusia y la UE, en un contexto de deshielo acelerado, competencia por recursos naturales y control de nuevas rutas marítimas.",
+      "Groenlandia, región autónoma dentro de Dinamarca, ocupa una posición geográfica central entre América del Norte y Europa, lo que la convierte en un punto estratégico para la seguridad transatlántica, la proyección militar en el Ártico y la vigilancia de rutas emergentes entre Asia, Europa y Norteamérica.",
+      "En este escenario, EE.UU. emerge como el actor más activo, al considerar a la isla una pieza central para su seguridad nacional y su proyección estratégica en el hemisferio norte. La presencia de la base aérea Thule refuerza su valor dentro de la arquitectura de defensa occidental, y Washington ha manifestado en los últimos años un interés creciente en profundizar su influencia política, económica y militar sobre la isla.",
+      "El interés internacional también está vinculado al potencial acceso a minerales críticos, hidrocarburos y tierras raras, esenciales para la transición energética y la competencia tecnológica global. En particular, EE.UU. busca asegurar estos recursos para reducir su dependencia de cadenas de suministro dominadas por China, al tiempo que refuerza su posición frente a Rusia en el Alto Norte.",
+      "Este escenario ha generado tensiones e intensificado los debates internos sobre autonomía, independencia y alineamiento estratégico, en una sociedad que enfrenta el dilema entre aprovechar su valor geopolítico, preservar su soberanía política y proteger su entorno ambiental.",
+      "Groenlandia se consolida como uno de los nuevos tableros centrales de la competencia entre grandes potencias, donde el cambio climático, la seguridad internacional y la economía estratégica convergen en una disputa que trasciende lo regional y reconfigura el equilibrio global.",
+    ],
     region: "América del Norte",
     centro: [-40, 68],
     zoom: 3,
-    puntos: [{ nombre: "Groenlandia", coord: [-42, 72] }],
+    puntos: [
+      { nombre: "Groenlandia", coord: [-42, 72], detalle: "Región autónoma de Dinamarca" },
+      { nombre: "Base aérea Thule", coord: [-68.7, 76.5], detalle: "Estados Unidos" },
+    ],
     datos: [],
     autores: ["Stefano Boubeta"],
   },
@@ -43,12 +56,17 @@ export const mapas: MapaDelMes[] = [
     anio: 2026,
     mes: 2,
     titulo: "A cuatro años de la guerra en Ucrania",
-    bajada: "Falta cargar el texto del mapa.",
+    bajada: "Cómo está el frente: los avances rusos y las contraofensivas ucranianas, del norte al mar Negro.",
     region: "Europa",
     centro: [33, 48],
     zoom: 4,
     marcador: [34, 48.5],
-    puntos: [{ nombre: "Ucrania", coord: [31, 49] }],
+    puntos: [
+      { nombre: "Kiev", coord: [30.5, 50.45] },
+      { nombre: "Járkov", coord: [36.23, 49.99] },
+      { nombre: "Donetsk", coord: [37.8, 48.0], detalle: "Frente oriental" },
+      { nombre: "Crimea", coord: [34.1, 44.95], detalle: "Bajo control ruso desde 2014" },
+    ],
     datos: [],
     autores: ["Stefano Boubeta"],
   },
@@ -56,27 +74,35 @@ export const mapas: MapaDelMes[] = [
     anio: 2026,
     mes: 3,
     titulo: "El estrecho de Ormuz",
-    bajada: "Falta cargar el texto del mapa.",
+    bajada: "El paso que une el golfo Pérsico con el golfo de Omán, entre Irán y la península arábiga.",
     region: "Medio Oriente",
     centro: [55, 26],
     zoom: 5,
     puntos: [{ nombre: "Estrecho de Ormuz", coord: [56.3, 26.6] }],
-    datos: [],
+    datos: [
+      { valor: "20%", texto: "del petróleo mundial" },
+      { valor: "35%", texto: "del petróleo que se comercia por mar" },
+      { valor: "20 M", texto: "de barriles por día" },
+    ],
     autores: ["Stefano Boubeta"],
   },
   {
     anio: 2026,
     mes: 4,
-    titulo: "El mar de China Meridional y Taiwán",
-    bajada: "Falta cargar el texto del mapa.",
+    titulo: "El estrecho de Taiwán",
+    bajada: "Una ruta clave entre el Pacífico occidental y el resto del mundo, en una zona de alta sensibilidad geopolítica y presencia militar.",
     region: "Asia",
-    centro: [116, 16],
-    zoom: 3.5,
+    centro: [119, 22],
+    zoom: 6,
     puntos: [
       { nombre: "Taiwán", coord: [121, 23.7] },
       { nombre: "Mar de China Meridional", coord: [114, 13] },
     ],
-    datos: [],
+    datos: [
+      { valor: "130 km", texto: "de ancho en su punto más angosto" },
+      { valor: "+50.000", texto: "buques por año" },
+      { valor: "60%", texto: "de las importaciones energéticas de China pasan por la zona" },
+    ],
     autores: ["Stefano Boubeta"],
   },
   {
@@ -105,7 +131,7 @@ export const mapas: MapaDelMes[] = [
   {
     anio: 2026,
     mes: 6,
-    titulo: "El Mundial 2026",
+    titulo: "Geografía del Mundial 2026",
     bajada:
       "Tres países y un solo torneo: Canadá, Estados Unidos y México organizan la Copa del Mundo más grande de la historia.",
     region: "América del Norte",
@@ -122,7 +148,8 @@ export const mapas: MapaDelMes[] = [
     datos: [
       { valor: "48", texto: "selecciones, por primera vez" },
       { valor: "104", texto: "partidos en 39 días" },
-      { valor: "16", texto: "ciudades sede en tres países" },
+      { valor: "16", texto: "ciudades sede: 11 en Estados Unidos, 3 en México y 2 en Canadá" },
+      { valor: "+5 M", texto: "de visitantes internacionales esperados" },
     ],
     autores: ["Lourdes Torres"],
   },
