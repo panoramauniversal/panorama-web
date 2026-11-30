@@ -200,20 +200,29 @@ export function MapaInteractivo({
             )}
 
             {/* Detalle del mes elegido */}
-            {elegido?.puntosPx.map((p) => (
-              <g key={p.nombre} transform={`translate(${p.px[0]} ${p.px[1]}) scale(${1 / k})`}>
-                <circle r={5} fill="var(--color-oro)" />
-                <circle r={11} fill="none" stroke="var(--color-oro)" strokeOpacity={0.6} />
-                <text x={15} y={4} fill="var(--color-crema)" fontSize={13} fontWeight={600}>
-                  {p.nombre}
-                </text>
-                {p.detalle && (
-                  <text x={15} y={20} fill="var(--color-crema)" fillOpacity={0.7} fontSize={11}>
-                    {p.detalle}
+            {elegido?.puntosPx.map((p) =>
+              p.menor ? (
+                <g key={p.nombre} transform={`translate(${p.px[0]} ${p.px[1]}) scale(${1 / k})`}>
+                  <circle r={3.5} fill="none" stroke="var(--color-oro)" strokeWidth={1.5} />
+                  <text x={7} y={3.5} fill="var(--color-crema)" fillOpacity={0.6} fontSize={10}>
+                    {p.nombre}
                   </text>
-                )}
-              </g>
-            ))}
+                </g>
+              ) : (
+                <g key={p.nombre} transform={`translate(${p.px[0]} ${p.px[1]}) scale(${1 / k})`}>
+                  <circle r={5} fill="var(--color-oro)" />
+                  <circle r={11} fill="none" stroke="var(--color-oro)" strokeOpacity={0.6} />
+                  <text x={15} y={4} fill="var(--color-crema)" fontSize={13} fontWeight={600}>
+                    {p.nombre}
+                  </text>
+                  {p.detalle && (
+                    <text x={15} y={20} fill="var(--color-crema)" fillOpacity={0.7} fontSize={11}>
+                      {p.detalle}
+                    </text>
+                  )}
+                </g>
+              ),
+            )}
 
             {/* Un punto por mes */}
             {!elegido &&
@@ -410,6 +419,9 @@ export function MapaInteractivo({
                 <p key={t.slice(0, 30)}>{t}</p>
               ))}
             </div>
+            {elegido.fuente && (
+              <p className="mt-6 text-sm text-tierra-suave">Cartografía: {elegido.fuente}.</p>
+            )}
           </div>
         </article>
       )}

@@ -2,7 +2,7 @@
 // centro = [longitud, latitud] adonde se acerca el mapa; zoom = cuánto (1 = mundo entero).
 // puntos = lugares marcados; ruta = línea opcional entre puntos (en orden).
 
-export type Punto = { nombre: string; coord: [number, number]; detalle?: string };
+export type Punto = { nombre: string; coord: [number, number]; detalle?: string; menor?: boolean };
 
 export type MapaDelMes = {
   anio: number;
@@ -18,6 +18,7 @@ export type MapaDelMes = {
   datos: { valor: string; texto: string }[];
   imagen?: string; // placa del mes en public/mapas/ (se pone sola si existe 2026-MM.webp)
   texto?: string[]; // copy del posteo, un párrafo por elemento
+  fuente?: string; // crédito de la cartografía, si el posteo lo indica
   autores: string[];
   instagram?: string; // posteo con el carrusel completo
 };
@@ -55,8 +56,16 @@ export const mapas: MapaDelMes[] = [
   {
     anio: 2026,
     mes: 2,
-    titulo: "A cuatro años de la guerra en Ucrania",
-    bajada: "Cómo está el frente: los avances rusos y las contraofensivas ucranianas, del norte al mar Negro.",
+    titulo: "Ucrania: cuatro años de guerra y un frente que se redefine",
+    bajada:
+      "A cuatro años de la invasión a gran escala, la guerra entró en una etapa de desgaste prolongado, con un frente dinámico y una creciente dimensión internacional.",
+    texto: [
+      "Este mes se pone el foco en la guerra entre Rusia y Ucrania, a cuatro años del inicio de la invasión a gran escala en febrero de 2022. El conflicto continúa activo y ha entrado en una etapa de desgaste prolongado, con una línea de frente dinámica y una creciente dimensión internacional.",
+      "En el terreno, el este y el sur del país siguen siendo los principales escenarios de combate. En los últimos días, Ucrania logró recuperar algunos territorios en sectores estratégicos, en lo que representa uno de los avances más relevantes de los últimos meses, aunque Rusia mantiene la presión con ataques aéreos, drones y bombardeos sobre infraestructura energética y logística.",
+      "En paralelo, el plano diplomático gana peso: las discusiones sobre eventuales negociaciones, garantías de seguridad y continuidad del apoyo occidental marcan el pulso del conflicto. La asistencia militar de Europa y Estados Unidos sigue siendo clave para Kiev, mientras Moscú apuesta a sostener el desgaste a largo plazo.",
+      "Cuatro años después, la guerra en Ucrania no solo redefine el equilibrio militar en Europa del Este, sino que también sigue impactando en la arquitectura de seguridad continental y en la competencia estratégica entre Rusia y Occidente.",
+    ],
+    fuente: "Institute for the Study of War (ISW) y Critical Threats",
     region: "Europa",
     centro: [33, 48],
     zoom: 4,
@@ -211,15 +220,15 @@ export const mapas: MapaDelMes[] = [
   {
     anio: 2026,
     mes: 10,
-    titulo: "Protestas estudiantiles en Europa",
+    titulo: "Protestas estudiantiles en Europa: un continente, múltiples reclamos",
     bajada:
       "Estudiantes y docentes salieron a la calle en buena parte de Europa por el financiamiento de la educación pública y el futuro de los jóvenes.",
     region: "Europa",
-    centro: [12, 47],
-    zoom: 4,
+    centro: [9, 47],
+    zoom: 4.4,
     marcador: [1, 46.5],
     puntos: [
-      { nombre: "Francia", coord: [2.35, 48.86], detalle: "Paquete de 4.000 M€ para secundarias" },
+      { nombre: "Francia", coord: [2.35, 48.86], detalle: "Plan de 4.000 M€" },
       { nombre: "Bélgica", coord: [4.35, 50.85] },
       { nombre: "Italia", coord: [12.5, 41.9] },
       { nombre: "Albania", coord: [19.8, 41.3] },
@@ -227,6 +236,16 @@ export const mapas: MapaDelMes[] = [
       { nombre: "Alemania", coord: [13.4, 52.5], detalle: "Marchas en 23 ciudades" },
       { nombre: "España", coord: [-3.7, 40.4], detalle: "Huelga docente en Madrid" },
       { nombre: "Serbia", coord: [20.46, 44.8], detalle: "La lista estudiantil ganó las elecciones" },
+      { nombre: "Londres", coord: [-0.13, 51.5], menor: true },
+      { nombre: "Dublín", coord: [-6.26, 53.35], menor: true },
+      { nombre: "Edimburgo", coord: [-3.19, 55.95], menor: true },
+      { nombre: "Viena", coord: [16.37, 48.21], menor: true },
+      { nombre: "Lisboa", coord: [-9.14, 38.72], menor: true },
+    ],
+    texto: [
+      "Durante el mes de octubre, Europa fue escenario de múltiples manifestaciones que pusieron de relieve tensiones económicas, sociales y políticas que trascienden las fronteras nacionales. Si bien los reclamos variaron según el contexto de cada país, una preocupación atravesó buena parte de las movilizaciones: el financiamiento de la educación pública y las perspectivas de futuro de la juventud.",
+      "Los estudiantes y jóvenes fueron los principales protagonistas, acompañados por docentes, sindicatos y otros colectivos sociales. Sin embargo, estas movilizaciones no responden a un movimiento coordinado a escala continental, sino a demandas que, pese a sus particularidades nacionales, presentan puntos en común.",
+      "Su coincidencia temporal tampoco es casual. Con el fin del verano y el inicio de un nuevo ciclo lectivo, el regreso a las aulas reactivó las redes de organización estudiantil y volvió a poner en primer plano problemas estructurales del sistema educativo, vinculados con su precariedad y la insuficiencia de financiamiento. A su vez, las movilizaciones en un país pueden generar efectos de contagio en otros, amplificando los reclamos más allá de las fronteras nacionales.",
     ],
     datos: [
       { valor: "8", texto: "países con protestas por la educación" },
