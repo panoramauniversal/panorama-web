@@ -36,6 +36,14 @@ export function getMundo() {
       imagen: m.imagen ?? (existsSync(path.join(process.cwd(), "public", archivo)) ? archivo : undefined),
       centroPx: proyeccion(m.centro) as [number, number],
       marcadorPx: proyeccion(m.marcador ?? m.centro) as [number, number],
+      gruposPx: (m.grupos ?? []).map((g) => ({
+        etiqueta: g.etiqueta,
+        color: g.color,
+        d: paises.features
+          .filter((f) => g.paises.includes(String((f.properties as { name?: string } | null)?.name)))
+          .map((f) => trazo(f) ?? "")
+          .join(""),
+      })),
       puntosPx: m.puntos.map((p) => ({ ...p, px: proyeccion(p.coord) as [number, number] })),
       notas: notas
         .filter((n) => n.fecha.startsWith(clave))

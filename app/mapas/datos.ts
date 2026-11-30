@@ -4,6 +4,9 @@
 
 export type Punto = { nombre: string; coord: [number, number]; detalle?: string; menor?: boolean };
 
+// Países pintados en el acercamiento (nombres en inglés, como en world-atlas).
+export type GrupoPaises = { etiqueta: string; color: string; paises: string[] };
+
 export type MapaDelMes = {
   anio: number;
   mes: number; // 1 a 12
@@ -19,6 +22,7 @@ export type MapaDelMes = {
   imagen?: string; // placa del mes en public/mapas/ (se pone sola si existe 2026-MM.webp)
   texto?: string[]; // copy del posteo, un párrafo por elemento
   fuente?: string; // crédito de la cartografía, si el posteo lo indica
+  grupos?: GrupoPaises[];
   autores: string[];
   instagram?: string; // posteo con el carrusel completo
 };
@@ -216,9 +220,21 @@ export const mapas: MapaDelMes[] = [
     titulo: "Giro a la derecha en América Latina",
     bajada:
       "12 de los 20 países de América Latina están gobernados por administraciones de derecha.",
-    region: "América del Sur",
-    centro: [-72, -12],
-    zoom: 2.3,
+    region: "América Latina",
+    centro: [-78, -10],
+    zoom: 1.75,
+    grupos: [
+      {
+        etiqueta: "Gobiernos de derecha",
+        color: "#3f5fb5",
+        paises: ["Argentina", "Chile", "Bolivia", "Paraguay", "Peru", "Ecuador", "Colombia", "Panama", "Costa Rica", "Honduras", "El Salvador", "Dominican Rep."],
+      },
+      {
+        etiqueta: "Gobiernos de izquierda",
+        color: "#b8352b",
+        paises: ["Mexico", "Guatemala", "Cuba", "Nicaragua", "Venezuela", "Brazil", "Uruguay"],
+      },
+    ],
     puntos: [
       { nombre: "Argentina", coord: [-58.4, -34.6], detalle: "Derecha libertaria (Milei)" },
       { nombre: "El Salvador", coord: [-89.2, 13.7], detalle: "Derecha de seguridad (Bukele)" },
@@ -235,6 +251,7 @@ export const mapas: MapaDelMes[] = [
     autores: ["Agostina Granero Vocos", "Joaquín Campoy"],
     datos: [
       { valor: "12 de 20", texto: "países de América Latina con gobiernos de derecha" },
+      { valor: "7", texto: "con gobiernos de izquierda (Haití, sin gobierno electo, queda afuera)" },
     ],
   },
   {

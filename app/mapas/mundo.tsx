@@ -7,6 +7,7 @@ import { MESES, type MapaDelMes, type Punto } from "./datos";
 export type MapaProyectado = MapaDelMes & {
   centroPx: [number, number];
   marcadorPx: [number, number];
+  gruposPx: { etiqueta: string; color: string; d: string }[];
   puntosPx: (Punto & { px: [number, number] })[];
   notas: { slug: string; titulo: string }[];
 };
@@ -228,6 +229,19 @@ export function MapaInteractivo({
               vectorEffect="non-scaling-stroke"
             />
 
+            {/* Países pintados del mes elegido */}
+            {elegido?.gruposPx.map((g) => (
+              <path
+                key={g.etiqueta}
+                d={g.d}
+                fill={g.color}
+                fillOpacity={0.85}
+                stroke="#2b190f"
+                strokeWidth={0.6}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+
             {/* Ruta del mes elegido */}
             {elegido?.ruta && (
               <polyline
@@ -313,6 +327,17 @@ export function MapaInteractivo({
                   );
                 })}
           </svg>
+
+          {elegido && elegido.gruposPx.length > 0 && (
+            <ul className="absolute bottom-5 left-5 space-y-1 rounded-xl bg-tierra/90 px-3 py-2 text-xs text-crema sm:bottom-7 sm:left-7">
+              {elegido.gruposPx.map((g) => (
+                <li key={g.etiqueta} className="flex items-center gap-2">
+                  <span className="h-3 w-5 rounded-sm" style={{ background: g.color }} />
+                  {g.etiqueta}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <div className="absolute bottom-5 right-5 flex flex-col overflow-hidden rounded-full border border-crema/20 bg-tierra/90 text-crema sm:bottom-7 sm:right-7">
             <button onClick={() => zoom(1.6)} aria-label="Acercar" className="px-3 py-1.5 text-lg leading-none hover:text-oro">
