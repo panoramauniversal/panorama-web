@@ -32,6 +32,7 @@ export function MapaInteractivo({
   const [anio, setAnio] = useState(anios[0]);
   const delAnio = mapas.filter((m) => m.anio === anio).sort((a, b) => a.mes - b.mes);
   const [mes, setMes] = useState<number | null>(null);
+  const [encima, setEncima] = useState<number | null>(null);
   const elegido = delAnio.find((m) => m.mes === mes) ?? null;
 
   const mundo: Vista = { x: 0, y: 0, w: ancho, h: alto };
@@ -217,28 +218,42 @@ export function MapaInteractivo({
                   aria-label={`${MESES[m.mes - 1]}: ${m.titulo}`}
                   onClick={() => enfocar(m)}
                   onKeyDown={(e) => e.key === "Enter" && enfocar(m)}
+                  onMouseEnter={() => setEncima(m.mes)}
+                  onMouseLeave={() => setEncima(null)}
+                  onFocus={() => setEncima(m.mes)}
+                  onBlur={() => setEncima(null)}
                   transform={`translate(${m.marcadorPx[0]} ${m.marcadorPx[1]}) scale(${1 / k})`}
                   className="group cursor-pointer outline-none"
                 >
                   <circle r={18} fill="var(--color-oro)" fillOpacity={0.15} className="animate-pulse" />
                   <circle r={11} fill="none" stroke="var(--color-oro)" strokeWidth={1.5} />
                   <circle r={5} fill="var(--color-oro)" />
-                  <text
-                    x={17}
-                    y={-6}
-                    fill="var(--color-crema)"
-                    fontSize={13}
-                    fontWeight={700}
-                    letterSpacing={1.2}
-                    className="uppercase"
-                  >
-                    {MESES[m.mes - 1]}
-                  </text>
-                  <text x={17} y={10} fill="var(--color-oro)" fontSize={11} className="group-hover:underline">
-                    {m.titulo}
+                  <text x={15} y={5} fill="var(--color-crema)" fontSize={13} fontWeight={700} letterSpacing={1.2} className="uppercase">
+                    {MESES[m.mes - 1].slice(0, 3)}
                   </text>
                 </g>
               ))}
+
+            {/* Tema del punto que se está señalando */}
+            {!elegido &&
+              delAnio
+                .filter((m) => m.mes === encima)
+                .map((m) => {
+                  const ancho = m.titulo.length * 6.1 + 24;
+                  const izquierda = m.marcadorPx[0] + ancho + 40 > vista.x + vista.w;
+                  return (
+                    <g
+                      key="encima"
+                      pointerEvents="none"
+                      transform={`translate(${m.marcadorPx[0]} ${m.marcadorPx[1]}) scale(${1 / k})`}
+                    >
+                      <rect x={izquierda ? -ancho - 16 : 16} y={12} width={ancho} height={26} rx={13} fill="var(--color-oro)" />
+                      <text x={izquierda ? -ancho - 4 : 28} y={29} fill="var(--color-tierra)" fontSize={12} fontWeight={600}>
+                        {m.titulo}
+                      </text>
+                    </g>
+                  );
+                })}
           </svg>
 
           <div className="absolute bottom-5 right-5 flex flex-col overflow-hidden rounded-full border border-crema/20 bg-tierra/90 text-crema sm:bottom-7 sm:right-7">
@@ -261,14 +276,27 @@ export function MapaInteractivo({
               <h3 className="mt-3 font-serif text-2xl font-medium italic leading-snug">{elegido.titulo}</h3>
               <p className="mt-3 text-tierra-suave">{elegido.bajada}</p>
 
+              <p className="mt-4 text-sm">
+                <span className="text-tierra-suave">{elegido.autores.length > 1 ? "Hicieron este mapa: " : "Hizo este mapa: "}</span>
+                <span className="font-semibold">{elegido.autores.join(", ").replace(/, ([^,]*)$/, " y $1")}</span>
+              </p>
+
+              {elegido.datos.length > 0 && (
               <dl className="mt-6 space-y-3 border-t border-tierra/10 pt-5">
                 {elegido.datos.map((d) => (
                   <div key={d.texto} className="flex items-baseline gap-3">
-                    <dt className="min-w-16 font-serif text-2xl font-medium text-oro">{d.valor}</dt>
+                    <dt className="min-w-16 whitespace-nowrap font-serif text-2xl font-medium text-oro">{d.valor}</dt>
                     <dd className="text-sm">{d.texto}</dd>
                   </div>
                 ))}
               </dl>
+              )}
+
+              {elegido.instagram && (
+                <a href={elegido.instagram} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-oro hover:underline">
+                  Ver el carrusel completo en Instagram →
+                </a>
+              )}
 
               <div className="mt-6 flex aspect-[1080/566] items-center justify-center rounded-2xl border-2 border-dashed border-tierra/15 bg-crema p-4 text-center text-xs text-tierra-suave">
                 Acá va la placa del mes que arma Comunicación (se abre en grande al tocarla)
