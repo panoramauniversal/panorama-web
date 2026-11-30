@@ -119,12 +119,17 @@ export function MapaInteractivo({
 
   // Si se entra con #2026-10 (por ejemplo, desde la portada), se abre ese mes.
   useEffect(() => {
-    const c = window.location.hash.match(/^#(\d{4})-(\d{2})$/);
-    if (!c) return;
-    const m = mapas.find((x) => x.anio === Number(c[1]) && x.mes === Number(c[2]));
-    if (!m) return;
-    setAnio(m.anio);
-    enfocar(m);
+    const abrir = () => {
+      const c = window.location.hash.match(/^#(\d{4})-(\d{2})$/);
+      if (!c) return;
+      const m = mapas.find((x) => x.anio === Number(c[1]) && x.mes === Number(c[2]));
+      if (!m) return;
+      setAnio(m.anio);
+      enfocar(m);
+    };
+    abrir();
+    window.addEventListener("hashchange", abrir);
+    return () => window.removeEventListener("hashchange", abrir);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -166,6 +171,31 @@ export function MapaInteractivo({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <div>
+          {/* Línea de meses */}
+          <div className="mb-4 grid grid-cols-6 gap-2 sm:grid-cols-12">
+            {MESES.map((nombre, i) => {
+              const m = delAnio.find((x) => x.mes === i + 1);
+              const activo = elegido?.mes === i + 1;
+              return (
+                <button
+                  key={nombre}
+                  disabled={!m}
+                  onClick={() => m && enfocar(activo ? null : m)}
+                  className={`rounded-full py-2 text-xs font-semibold uppercase tracking-wider transition ${
+                    activo
+                      ? "bg-oro text-tierra"
+                      : m
+                        ? "border border-tierra/20 hover:border-oro hover:text-oro"
+                        : "cursor-not-allowed text-tierra/25"
+                  }`}
+                >
+                  {nombre.slice(0, 3)}
+                </button>
+              );
+            })}
+          </div>
+
         {/* Mapa */}
         <div className="relative overflow-hidden rounded-3xl bg-tierra p-3 sm:p-5">
           <div className="mb-3 flex items-center justify-between px-1 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-oro sm:text-[0.65rem]">
@@ -294,6 +324,10 @@ export function MapaInteractivo({
           </div>
         </div>
 
+          {/* Texto completo del mapa elegido, debajo del mapa (en celular va después de la ficha) */}
+          {elegido && <TextoDelMes m={elegido} className="mt-10 hidden lg:block" />}
+        </div>
+
         {/* Ficha */}
         <aside className="rounded-3xl border border-tierra/10 bg-white p-6 sm:p-7">
           {elegido ? (
@@ -335,7 +369,7 @@ export function MapaInteractivo({
                   <img
                     src={elegido.imagen}
                     alt={`Mapa del mes de ${MESES[elegido.mes - 1].toLowerCase()}: ${elegido.titulo}`}
-                    className="max-h-80 w-full object-cover object-top transition group-hover:opacity-90"
+                    className="w-full transition group-hover:opacity-90"
                   />
                   <span className="block bg-crema px-4 py-2 text-xs font-semibold text-tierra-suave group-hover:text-oro">
                     Ver el mapa completo ⤢
@@ -370,14 +404,14 @@ export function MapaInteractivo({
               <h3 className="mt-3 font-serif text-2xl font-medium italic leading-snug">
                 Elegí un mes para acercarte
               </h3>
-              <ul className="mt-5 divide-y divide-tierra/10">
+              <ul className="mt-4 divide-y divide-tierra/10">
                 {delAnio.map((m) => (
                   <li key={m.mes}>
-                    <button onClick={() => enfocar(m)} className="group w-full py-3 text-left">
-                      <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-tierra-suave">
-                        {MESES[m.mes - 1]}
+                    <button onClick={() => enfocar(m)} className="group flex w-full items-baseline gap-3 py-2 text-left">
+                      <span className="w-9 shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-tierra-suave">
+                        {MESES[m.mes - 1].slice(0, 3)}
                       </span>
-                      <span className="font-semibold group-hover:text-oro">{m.titulo} →</span>
+                      <span className="text-sm font-semibold leading-snug group-hover:text-oro">{m.titulo.split(":")[0]}</span>
                     </button>
                   </li>
                 ))}
@@ -385,57 +419,8 @@ export function MapaInteractivo({
             </div>
           )}
         </aside>
+        {elegido && <TextoDelMes m={elegido} className="lg:hidden" />}
       </div>
-
-      {/* Línea de meses */}
-      <div className="mt-8 grid grid-cols-6 gap-2 sm:grid-cols-12">
-        {MESES.map((nombre, i) => {
-          const m = delAnio.find((x) => x.mes === i + 1);
-          const activo = elegido?.mes === i + 1;
-          return (
-            <button
-              key={nombre}
-              disabled={!m}
-              onClick={() => m && enfocar(activo ? null : m)}
-              className={`rounded-full py-2 text-xs font-semibold uppercase tracking-wider transition ${
-                activo
-                  ? "bg-oro text-tierra"
-                  : m
-                    ? "border border-tierra/20 hover:border-oro hover:text-oro"
-                    : "cursor-not-allowed text-tierra/25"
-              }`}
-            >
-              {nombre.slice(0, 3)}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Texto completo del mapa elegido */}
-      {elegido && (elegido.texto || elegido.imagen) && (
-        <article className="mt-14 grid gap-10 border-t border-tierra/10 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-          {elegido.imagen && (
-            <button onClick={() => setAmpliada(elegido.imagen!)} className="self-start overflow-hidden rounded-3xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={elegido.imagen} alt="" className="w-full transition hover:opacity-90" />
-            </button>
-          )}
-          <div>
-            <h2 className="text-3xl tracking-tight sm:text-4xl">
-              <span className="font-serif font-medium italic text-oro">El mapa</span>{" "}
-              <span className="font-bold">de {MESES[elegido.mes - 1].toLowerCase()}</span>
-            </h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed">
-              {(elegido.texto ?? [elegido.bajada]).map((t) => (
-                <p key={t.slice(0, 30)}>{t}</p>
-              ))}
-            </div>
-            {elegido.fuente && (
-              <p className="mt-6 text-sm text-tierra-suave">Fuente: {elegido.fuente}.</p>
-            )}
-          </div>
-        </article>
-      )}
 
       {/* Mapa ampliado */}
       {ampliada && (
@@ -453,5 +438,22 @@ export function MapaInteractivo({
         </div>
       )}
     </section>
+  );
+}
+
+function TextoDelMes({ m, className }: { m: MapaProyectado; className: string }) {
+  return (
+    <article className={className}>
+      <h2 className="text-3xl tracking-tight sm:text-4xl">
+        <span className="font-serif font-medium italic text-oro">El mapa</span>{" "}
+        <span className="font-bold">de {MESES[m.mes - 1].toLowerCase()}</span>
+      </h2>
+      <div className="mt-5 space-y-4 text-lg leading-relaxed">
+        {(m.texto ?? [m.bajada]).map((t) => (
+          <p key={t.slice(0, 30)}>{t}</p>
+        ))}
+      </div>
+      {m.fuente && <p className="mt-6 text-sm text-tierra-suave">Fuente: {m.fuente}.</p>}
+    </article>
   );
 }
