@@ -1,5 +1,5 @@
 ---
-titulo: "Más allá del fútbol: conociendo a Burkina Faso y Benín, los rivales de Argentina en la fecha FIFA de octubre"
+titulo: Más allá del fútbol: conociendo a Burkina Faso y Benín, los rivales de Argentina en la fecha FIFA de octubre
 fecha: 2026-10-12
 region: África
 autores: Guillermo Dellatorre y Matías Moretti
