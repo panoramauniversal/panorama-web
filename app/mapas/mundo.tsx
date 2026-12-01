@@ -369,10 +369,12 @@ export function MapaInteractivo({
               <h3 className="mt-3 font-serif text-2xl font-medium italic leading-snug">{elegido.titulo}</h3>
               <p className="mt-3 text-tierra-suave">{elegido.bajada}</p>
 
+              {elegido.autores.length > 0 && (
               <p className="mt-4 text-sm">
                 <span className="text-tierra-suave">{elegido.autores.length > 1 ? "Hicieron este mapa: " : "Hizo este mapa: "}</span>
                 <span className="font-semibold">{elegido.autores.join(", ").replace(/, ([^,]*)$/, " y $1")}</span>
               </p>
+              )}
 
               {elegido.datos.length > 0 && (
               <dl className="mt-6 space-y-3 border-t border-tierra/10 pt-5">

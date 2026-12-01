@@ -412,4 +412,39 @@ export const mapas: MapaDelMes[] = [
     ],
     autores: ["Lourdes Torres", "Joaquín Campoy"],
   },
+  {
+    anio: 2026,
+    mes: 11,
+    titulo: "G20: Vice City",
+    bajada:
+      "En noviembre GTA VI llevó a millones a una Miami ficticia. En diciembre, la real recibe a las mayores economías del mundo.",
+    region: "América del Norte",
+    centro: [-20, 20],
+    zoom: 1.3,
+    marcador: [-80.35, 25.81],
+    grupos: [
+      { etiqueta: "Miembros del G20", color: "#b5543a", paises: ["United States of America", "Argentina", "Australia", "Brazil", "Canada", "China", "France", "Germany", "India", "Indonesia", "Italy", "Japan", "Mexico", "Russia", "Saudi Arabia", "South Korea", "Turkey", "United Kingdom"] },
+      { etiqueta: "Invitada: Polonia", color: "#d9a441", paises: ["Poland"] },
+      { etiqueta: "Excluida: Sudáfrica, miembro fundador", color: "#8a8f98", paises: ["South Africa"] },
+    ],
+    puntos: [
+      { nombre: "Doral (Miami)", coord: [-80.35, 25.81], detalle: "Cumbre del G20, 14 y 15 de diciembre" },
+      { nombre: "Cuba", coord: [-79.5, 21.6], detalle: "Fuera de la cumbre, en la agenda", posicion: "izquierda-abajo" },
+    ],
+    datos: [
+      { valor: "85%", texto: "del PBI mundial suman los países del G20" },
+      { valor: "2/3", texto: "de la población mundial" },
+      { valor: "2009", texto: "fue el último G20 en Estados Unidos" },
+    ],
+    texto: [
+      "En GTA VI, Leonida es Florida y Vice City es Miami. El juego salió el 19 de noviembre, y el 14 y 15 de diciembre la ciudad real recibe la cumbre del G20 en el resort de Trump en Doral.",
+      "Doral, el anfitrión. Es el primer G20 en Estados Unidos desde 2009, y Trump cambia la agenda: menos clima y desigualdad, más desregulación, energía e inteligencia artificial. También arma la lista de invitados: Sudáfrica, miembro fundador, quedó afuera; Polonia, en cambio, está invitada.",
+      "Port Miami, la competencia. El puerto resume la pelea con China: aranceles, semiconductores y minerales críticos. Estados Unidos busca depender menos de Pekín, y hasta sus aliados europeos cuestionan las restricciones. ¿Viene Xi Jinping? Todavía no está confirmado.",
+      "¿Aterriza Putin? Trump lo invitó: sería su primer G20 presencial desde 2019. El Kremlin no confirmó y rechazó una reunión con Zelenski. Europa se resiste: en octubre, la objeción a Rusia hizo cancelar la foto grupal de cancilleres.",
+      "Brickell, el aliado. Milei confirmó su viaje. Argentina llega con cartas propias —Vaca Muerta, litio, cobre y la discusión sobre la deuda—, y el desafío es acompañar a Trump sin perder a China, uno de sus principales socios comerciales.",
+      "Little Havana, fuera del mapa. A 150 kilómetros de Doral, Cuba no está en la cumbre, pero sí en la agenda de Washington: nuevas sanciones el 5 de noviembre, ejercicios en Guantánamo el 15 y más de 800 balseros devueltos en lo que va del año. La Habana responde: “el futuro no se decidirá desde el norte”.",
+      "Por dos días, Miami concentra a países que suman el 85% del PBI mundial y dos tercios de la población. ¿Quién sale ganando en Doral?",
+    ],
+    autores: ["Santiago Simons", "Cecile Fabian-Fränkel"],
+  },
 ];
