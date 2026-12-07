@@ -1,6 +1,6 @@
 # Sitio de Panorama Universal
 
-Sitio en español rioplatense (voseo) de Panorama Universal. Producción: https://panorama-web-kappa.vercel.app
+Sitio en español rioplatense (voseo) de Panorama Universal. Producción: https://www.panoramauniversal.com.ar (panorama-web-kappa.vercel.app redirige ahí). El entorno de Claude "panorama-web" permite ese dominio para verificar con `curl`
 
 ## Stack y deploy
 
