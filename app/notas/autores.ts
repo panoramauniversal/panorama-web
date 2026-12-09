@@ -10,6 +10,7 @@ export const redesAutores: Record<string, Redes> = {
   "Agustín Bazán": { instagram: "agu.bz" },
   "Agustín Dal Ri": { instagram: "dalriagus" },
   "Aldo López": { instagram: "aldojavierlopez2024" },
+  "Aquiles Gonzalez Sviatschi": { instagram: "itsaquilesok", linkedin: "https://www.linkedin.com/in/aquiles-gonz%C3%A1lez-sviatschi-03720620b/" },
   "Alexis Sanchez": { instagram: "alesanchez320" },
   "Camila Turner": { instagram: "turnercamila" },
   "Candela Mascetti": { instagram: "candemascetti" },
