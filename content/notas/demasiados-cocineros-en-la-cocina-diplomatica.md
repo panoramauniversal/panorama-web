@@ -5,8 +5,6 @@ region: Global
 autores: Aquiles Gonzalez Sviatschi
 resumen: La gastrodiplomacia suele leerse como una simple campaña de imagen país. Pero entender cómo los Estados, las regiones y la sociedad civil usan la comida hacia afuera exige devolverla al lugar de donde nunca debió salir: las Relaciones Internacionales.
 imagen: /notas/demasiados-cocineros-en-la-cocina-diplomatica.webp
-credito: Foto: Iudexvivorum / Wikimedia Commons (CC0)
-creditoUrl: https://commons.wikimedia.org/wiki/File:Thai_Charoen_Phat_Thai_-_2017-04-15_(039).jpg
 ---
 
 ## I. El origen del espejismo: de Bangkok a la fórmula mágica del soft power
