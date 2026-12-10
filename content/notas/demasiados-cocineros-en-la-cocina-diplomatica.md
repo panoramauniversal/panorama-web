@@ -56,6 +56,8 @@ Esta reconfiguración de actores es la hipótesis central del paper de mi autor�
 - El *locus de autoridad territorial*: el espectro de actores que formulan la acción, desde los ministerios del Estado central hasta los gobiernos provinciales y municipales y las redes civiles no estatales (diplomacia Track II).
 - El *grado de institucionalización*: el nivel de estructura y continuidad organizativa, que abarca desde eventos o campañas publicitarias ad hoc y esporádicas hasta marcos de gobernanza permanentes, multisectoriales y multilaterales, como el Plan Iberoamericano de Gastronomía y Alimentación 2030 (PIGA 2030) (Pretell Liñán, 2022).
 
+![Matriz bidimensional de la gastrodiplomacia multinivel. Elaboración propia.](/notas/demasiados-cocineros-en-la-cocina-diplomatica-matriz.webp)
+
 ## V. ¿Y por casa? La experiencia argentina y los desafíos del Mercosur
 
 Al trasladar este marco conceptual al escenario latinoamericano y, de forma específica, a la Argentina, la utilidad analítica de la gobernanza multinivel se vuelve inmediatamente evidente. Argentina proyecta su patrimonio gastronómico y vitivinícola hacia el exterior de manera atomizada, reflejando la falta de una estrategia estatal integrada y sostenida a nivel federal.
