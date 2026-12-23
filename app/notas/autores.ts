@@ -68,7 +68,12 @@ export const redesAutores: Record<string, Redes> = {
   "Martina Sgromo": { instagram: "martu_sgromo", linkedin: "https://www.linkedin.com/in/martina-sgromo-2261a623a/" },
   "Martina Yannone": { instagram: "martuyannone", linkedin: "https://ar.linkedin.com/in/martinayannone" },
   "María Eugenia Silva": { instagram: "eugee.silvaa", linkedin: "https://www.linkedin.com/in/maria-eugenia-silva-a50385276/" },
-  "Matias Gonzalez": { instagram: "mati.gonzzalez", linkedin: "https://www.linkedin.com/in/matias-gonzalez-6b98a326a/" },
+  "Matias Gonzalez": {
+    instagram: "mati.gonzzalez",
+    linkedin: "https://www.linkedin.com/in/matias-gonzalez-6b98a326a/",
+    foto: "/equipo/matias-gonzalez.jpg",
+    bio: "Licenciado en Ciencias Políticas y en Relaciones Internacionales (UCA). Miembro y Coordinador del Área de Redacción y Revista de CEDEMA.",
+  },
   "Matias Leibovich": { instagram: "matiasleibovich", linkedin: "https://www.linkedin.com/in/matias-leibovich-4a6a5917b/" },
   "Matías Moretti": { instagram: "matimoretti1", linkedin: "https://www.linkedin.com/in/matias-moretti/" },
   "Maximiliano Buteler": { instagram: "maximilianobuteler", linkedin: "https://www.linkedin.com/in/maximiliano-buteler/" },
