@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header, Titulo, lineasHero } from "../../components";
 import { Avatar } from "../../equipo/miembro";
-import { buscarEnEquipo } from "../equipo-autor";
+import { buscarEnEquipo, personaAutor } from "../equipo-autor";
 import { redesDe, separarAutores, slugAutor } from "../autores";
 import { fechaCorta, getNota, getNotas } from "../datos";
 import { TarjetaNota } from "../tarjeta";
@@ -47,7 +47,7 @@ function FichaAutores({ autores }: { autores: string }) {
           const redes = redesDe(nombre);
           return (
             <li key={nombre} className="flex gap-4">
-              <Avatar persona={equipo?.persona ?? { nombre, cargo: "" }} size="sm" />
+              <Avatar persona={personaAutor(slug, nombre)} size="sm" />
               <div>
                 <Link href={`/notas/autores/${slug}`} className="text-lg font-semibold hover:text-oro">
                   {nombre}

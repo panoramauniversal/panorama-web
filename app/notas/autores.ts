@@ -1,7 +1,9 @@
 // Redes de quienes escriben las notas, por nombre tal como figura en "autores".
 // Instagram va sin @; LinkedIn, con el link completo.
+// Para autores que no son del equipo se puede sumar `foto` (en public/equipo/, 600×600)
+// y `bio` (se muestra en su página de autor).
 
-export type Redes = { instagram?: string; linkedin?: string };
+export type Redes = { instagram?: string; linkedin?: string; foto?: string; bio?: string };
 
 export const redesAutores: Record<string, Redes> = {
   "Adrián Tuninetti": { instagram: "adrian.tuninetti", linkedin: "https://www.linkedin.com/in/adri%C3%A1n-tuninetti-432209393/" },
@@ -44,7 +46,11 @@ export const redesAutores: Record<string, Redes> = {
   "Lautaro Badilla Gomez": { instagram: "lautarobadillagomez" },
   "Lourdes Torres": { instagram: "louu.torres" },
   "Luca Nava": { instagram: "lucaa.nava", linkedin: "https://www.linkedin.com/in/luca-nava-30aa08286/" },
-  "Lucas Carone": { instagram: "lucascarone" },
+  "Lucas Carone": {
+    instagram: "lucascarone",
+    foto: "/equipo/lucas-carone.jpg",
+    bio: "Maestrando en Política y Economía Internacional en la Universidad de San Andrés. Licenciado en Ciencias Políticas y Licenciado en Relaciones Internacionales con medalla de oro por la Universidad Católica Argentina (UCA). Coordinador Académico del CARI. Junior Research Fellow (European Institute of Policy Research & Human Rights).",
+  },
   "Lucas Sachetto": { instagram: "lucas01.exe" },
   "Lucia Brizuela": { instagram: "lubrizuela_" },
   "Luciana Navarro": { instagram: "luu.n_", linkedin: "https://www.linkedin.com/in/luciananavarrolkdn/" },

@@ -5,7 +5,7 @@ import { Footer, Header, Titulo, lineasHero } from "../../../components";
 import { Avatar } from "../../../equipo/miembro";
 import { redesDe } from "../../autores";
 import { getAutor, getAutores } from "../../datos";
-import { buscarEnEquipo } from "../../equipo-autor";
+import { buscarEnEquipo, personaAutor } from "../../equipo-autor";
 import { BotonesRedes } from "../../redes";
 import { TarjetaNota } from "../../tarjeta";
 
@@ -28,6 +28,7 @@ export default async function AutorPage({ params }: Props) {
   if (!autor) notFound();
   const equipo = buscarEnEquipo(autor.slug);
   const redes = redesDe(autor.nombre);
+  const persona = personaAutor(autor.slug, autor.nombre);
   // Las regiones sobre las que más escribe, de más a menos frecuente (hasta tres).
   const cuenta = new Map<string, number>();
   for (const n of autor.notas) if (n.region) cuenta.set(n.region, (cuenta.get(n.region) ?? 0) + 1);
@@ -51,7 +52,7 @@ export default async function AutorPage({ params }: Props) {
               ← Todos los autores
             </Link>
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
-              <Avatar persona={equipo?.persona ?? { nombre: autor.nombre, cargo: "" }} size="lg" />
+              <Avatar persona={persona} size="lg" />
               <div>
                 <h1 className="text-4xl tracking-tight sm:text-6xl">
                   <span className="font-serif font-medium italic text-oro">
@@ -81,8 +82,8 @@ export default async function AutorPage({ params }: Props) {
                 )}
               </div>
             </div>
-            {equipo?.persona.bio && (
-              <p className="mt-8 max-w-3xl leading-relaxed text-crema/80">{equipo.persona.bio}</p>
+            {persona.bio && (
+              <p className="mt-8 max-w-3xl leading-relaxed text-crema/80">{persona.bio}</p>
             )}
           </div>
         </section>

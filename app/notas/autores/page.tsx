@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BotonEscribir, CabeceraPagina, Footer, Header } from "../../components";
 import { Avatar } from "../../equipo/miembro";
-import { buscarEnEquipo } from "../equipo-autor";
+import { personaAutor } from "../equipo-autor";
 import { redesDe } from "../autores";
 import { getAutores } from "../datos";
 import { PestanasNotas } from "../pestanas";
@@ -51,7 +51,7 @@ export default function AutoresPage() {
                 <div className="flex h-full flex-col rounded-3xl border border-tierra/10 bg-white p-6 transition hover:border-oro hover:shadow-lg">
                   <Link href={`/notas/autores/${a.slug}`} className="group flex items-center gap-4">
                     <Avatar
-                      persona={buscarEnEquipo(a.slug)?.persona ?? { nombre: a.nombre, cargo: "" }}
+                      persona={personaAutor(a.slug, a.nombre)}
                       size="sm"
                     />
                     <span>
