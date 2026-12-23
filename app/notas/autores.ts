@@ -22,7 +22,12 @@ export const redesAutores: Record<string, Redes> = {
   "Elvira Zavalía": { instagram: "elvirazavalia" },
   "Eva Morales": { instagram: "evaa.moraales" },
   "Facundo Mosovich García": { instagram: "facu_mosovich" },
-  "Felipe Barrientos": { instagram: "felipebar.rrii", linkedin: "https://www.linkedin.com/in/felipe-daniel-b-b549b4178/" },
+  "Felipe Barrientos": {
+    instagram: "felipebar.rrii",
+    linkedin: "https://www.linkedin.com/in/felipe-daniel-b-b549b4178/",
+    foto: "/equipo/felipe-barrientos.jpg",
+    bio: "Licenciado en Relaciones Internacionales (UCASAL) y analista político. Escribe sobre geopolítica, política económica y seguridad regional, e investiga paradiplomacia y cooperación internacional.",
+  },
   "Florencia Castelli": { instagram: "flor_.castelli" },
   "Franco de Reyes": { instagram: "franndereyess" },
   "Gabriela Alfonzo": { instagram: "gaby_rrii", linkedin: "https://www.linkedin.com/in/gaby-alfonzo/" },
